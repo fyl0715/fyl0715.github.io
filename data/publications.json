@@ -37,7 +37,8 @@
         "en": "Figure 1. RKRG method overview.",
         "zh": "图 1。RKRG 方法概览。"
       }
-    }
+    },
+    "notification_month": "2026-07"
   },
   {
     "id": "s3net2026",
@@ -77,7 +78,8 @@
         "en": "Figure 2. S3-Net method overview.",
         "zh": "图 2。S3-Net 方法概览。"
       }
-    }
+    },
+    "notification_month": "2026-07"
   },
   {
     "id": "mtg2026",
@@ -117,7 +119,8 @@
         "en": "Figure 1. Trust Graph method overview.",
         "zh": "图 1。Trust Graph 方法概览。"
       }
-    }
+    },
+    "notification_month": "2026-07"
   },
   {
     "id": "reaccess2026",
