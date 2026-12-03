@@ -110,8 +110,8 @@ def main():
         assert profile["name"] in p["authors"], "Profile author absent from publication"
         for key in ("url", "pdf", "code", "project"):
             assert not p.get(key) or p[key].startswith("https://"), "Use verified HTTPS links"
-    # Preserve the source ordering within each year.
-    publications.sort(key=lambda p: p["year"], reverse=True)
+    # Stable sorting preserves source order for identical dates.
+    publications.sort(key=lambda p: (p["year"], p.get("date") or ""), reverse=True)
     years = sorted({p["year"] for p in publications}, reverse=True)
     homepages = json.loads((ROOT / "data/author-homepages.json").read_text())
     blocks = []

@@ -38,7 +38,8 @@
         "zh": "图 1。RKRG 方法概览。"
       }
     },
-    "notification_month": "2026-07"
+    "notification_month": "2026-07",
+    "date": "2026-07"
   },
   {
     "id": "s3net2026",
@@ -79,7 +80,8 @@
         "zh": "图 2。S3-Net 方法概览。"
       }
     },
-    "notification_month": "2026-07"
+    "notification_month": "2026-07",
+    "date": "2026-07"
   },
   {
     "id": "mtg2026",
@@ -120,7 +122,8 @@
         "zh": "图 1。Trust Graph 方法概览。"
       }
     },
-    "notification_month": "2026-07"
+    "notification_month": "2026-07",
+    "date": "2026-07"
   },
   {
     "id": "reaccess2026",
@@ -542,7 +545,8 @@
     "summary": {
       "en": "Registers atlas and target ultrasound images in a learned semantic feature space and fuses the aligned labels to segment thyroid nodules.",
       "zh": "在学习到的潜在语义特征空间中配准图谱与目标超声图像，并融合对齐后的标签，实现甲状腺结节分割。"
-    }
+    },
+    "date": "2025-10"
   },
   {
     "id": "mambadfan2025",
@@ -646,7 +650,8 @@
       "zh": "学习前景和背景原型，对含噪伪掩码中的像素进行重分类，为弱监督语义分割提供更准确的监督信号。"
     },
     "short_title": "PtReCl",
-    "notification_month": "2024-07"
+    "notification_month": "2024-07",
+    "date": "2024-10-16"
   },
   {
     "id": "bdcl2024",
