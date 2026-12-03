@@ -1,5 +1,125 @@
 [
   {
+    "id": "rkrg2026",
+    "title": "RKRG: Retrieval-Free Medical Report Generation via Graph-Conditioned Knowledge Distillation",
+    "short_title": "RKRG",
+    "authors": [
+      "Xiang Ying",
+      "Xuanmin Wang",
+      "Zijian Zhang",
+      "Yilong Fan",
+      "Jie Gao",
+      "Jian Yu"
+    ],
+    "year": 2026,
+    "kind": "conference",
+    "venue": "2026 IEEE International Conference on Multimedia and Expo (ICME)",
+    "venue_short": "ICME 2026",
+    "pages": "1–6",
+    "doi": "10.1109/icme66108.2026.11791675",
+    "url": "https://ieeexplore.ieee.org/document/11791675/",
+    "summary": {
+      "en": "Distills knowledge-graph supervision into a medical report generator and aligns image regions with clinical entities, enabling generation without external retrieval.",
+      "zh": "将知识图谱监督蒸馏到医学报告生成模型中，并对齐影像区域与临床实体，使模型在生成报告时无需外部检索。"
+    },
+    "image": {
+      "path": "assets/papers/rkrg2026.webp",
+      "kind": "original",
+      "source": "https://ieeexplore.ieee.org/document/11791675/",
+      "figure": "Figure 1",
+      "width": 1440,
+      "height": 916,
+      "alt": {
+        "en": "Figure 1. RKRG method overview.",
+        "zh": "图 1。RKRG 方法概览。"
+      },
+      "caption": {
+        "en": "Figure 1. RKRG method overview.",
+        "zh": "图 1。RKRG 方法概览。"
+      }
+    }
+  },
+  {
+    "id": "s3net2026",
+    "title": "Aligning Spectral Properties with Inductive Biases for Robust Multi-Modal Salient Object Detection",
+    "short_title": "S3-Net",
+    "authors": [
+      "Xuewei Li",
+      "Kewei Zhang",
+      "Yilong Fan",
+      "Zijian Zhang",
+      "Mei Yu",
+      "Jie Gao"
+    ],
+    "year": 2026,
+    "kind": "conference",
+    "venue": "2026 IEEE International Conference on Multimedia and Expo (ICME)",
+    "venue_short": "ICME 2026",
+    "pages": "1–6",
+    "doi": "10.1109/icme66108.2026.11791749",
+    "url": "https://ieeexplore.ieee.org/document/11791749/",
+    "summary": {
+      "en": "Routes low-frequency structure to state space models and high-frequency detail to convolutional layers for multimodal salient object detection.",
+      "zh": "将低频结构交给状态空间模型建模，将高频细节交给卷积层处理，用于多模态显著性目标检测。"
+    },
+    "image": {
+      "path": "assets/papers/s3net2026.webp",
+      "kind": "original",
+      "source": "https://ieeexplore.ieee.org/document/11791749/",
+      "figure": "Figure 2",
+      "width": 1621,
+      "height": 664,
+      "alt": {
+        "en": "Figure 2. S3-Net method overview.",
+        "zh": "图 2。S3-Net 方法概览。"
+      },
+      "caption": {
+        "en": "Figure 2. S3-Net method overview.",
+        "zh": "图 2。S3-Net 方法概览。"
+      }
+    }
+  },
+  {
+    "id": "mtg2026",
+    "title": "Trust Graph: Uncertainty-Aware Manifold Rectification for Multimodal Salient Object Detection",
+    "short_title": "Trust Graph",
+    "authors": [
+      "Xuewei Li",
+      "Kewei Zhang",
+      "Yilong Fan",
+      "Zijian Zhang",
+      "Zhiqiang Liu",
+      "Jie Gao"
+    ],
+    "year": 2026,
+    "kind": "conference",
+    "venue": "2026 IEEE International Conference on Multimedia and Expo (ICME)",
+    "venue_short": "ICME 2026",
+    "pages": "1–6",
+    "doi": "10.1109/icme66108.2026.11791477",
+    "url": "https://ieeexplore.ieee.org/document/11791477/",
+    "summary": {
+      "en": "Estimates uncertainty in auxiliary modalities and uses saliency manifold references to correct unreliable features before predicting salient objects.",
+      "zh": "估计辅助模态的不确定性，利用显著性流形参考校正不可靠特征，再预测显著目标。"
+    },
+    "image": {
+      "path": "assets/papers/mtg2026.webp",
+      "kind": "original",
+      "source": "https://ieeexplore.ieee.org/document/11791477/",
+      "figure": "Figure 1",
+      "width": 785,
+      "height": 529,
+      "alt": {
+        "en": "Figure 1. Trust Graph method overview.",
+        "zh": "图 1。Trust Graph 方法概览。"
+      },
+      "caption": {
+        "en": "Figure 1. Trust Graph method overview.",
+        "zh": "图 1。Trust Graph 方法概览。"
+      }
+    }
+  },
+  {
     "id": "reaccess2026",
     "title": "ReAccess: Look Once, Stay Focused with Efficient Test Time Memory",
     "authors": [

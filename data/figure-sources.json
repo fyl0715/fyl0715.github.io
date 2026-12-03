@@ -1,5 +1,29 @@
 [
   {
+    "id": "rkrg2026",
+    "asset": "assets/papers/rkrg2026.webp",
+    "figure": "Figure 1",
+    "page": 2,
+    "source_url": "https://ieeexplore.ieee.org/document/11791675/",
+    "processing": "Cropped from author-provided paper PDF."
+  },
+  {
+    "id": "s3net2026",
+    "asset": "assets/papers/s3net2026.webp",
+    "figure": "Figure 2",
+    "page": 2,
+    "source_url": "https://ieeexplore.ieee.org/document/11791749/",
+    "processing": "Cropped from author-provided paper PDF."
+  },
+  {
+    "id": "mtg2026",
+    "asset": "assets/papers/mtg2026.webp",
+    "figure": "Figure 1",
+    "page": 1,
+    "source_url": "https://ieeexplore.ieee.org/document/11791477/",
+    "processing": "Cropped from author-provided paper PDF."
+  },
+  {
     "id": "reaccess2026",
     "asset": "assets/papers/reaccess2026.webp",
     "figure": "Figure 2",
