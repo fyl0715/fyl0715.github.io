@@ -56,6 +56,9 @@ def figure_html(p):
 
 
 def paper_html(p, name, homepages):
+    if p.get("status") == "accepted" and not p.get("authors"):
+        status = bilingual("Accepted", "已录用")
+        return f'<article class="publication" id="{e(p["id"])}" data-year="{p["year"]}"><h3>{e(p["title"])}</h3><p class="pub-meta">{e(p["venue_short"])} · {status}</p></article>'
     marker = set(p.get("equal_contribution_authors", []))
     labels = []
     for author in p["authors"]:
@@ -107,7 +110,8 @@ def main():
     assert publications and len({p["id"] for p in publications}) == len(publications), "Duplicate or missing publication IDs"
     for p in publications:
         assert re.fullmatch(r"[a-z0-9-]+", p["id"]), "Unsafe publication ID"
-        assert profile["name"] in p["authors"], "Profile author absent from publication"
+        if p.get("authors") or p.get("status") != "accepted":
+            assert profile["name"] in p["authors"], "Profile author absent from publication"
         for key in ("url", "pdf", "code", "project"):
             assert not p.get(key) or p[key].startswith("https://"), "Use verified HTTPS links"
     # Stable sorting preserves source order for identical dates.
@@ -146,7 +150,7 @@ def main():
     conference_papers = {}
     for paper in publications:
         if paper["kind"] == "conference":
-            key = (paper.get("notification_month") or str(paper["year"]), paper.get("venue_short") or paper["venue"])
+            key = (paper.get("notification_month") or str(paper.get("notification_year", paper["year"])), paper.get("venue_short") or paper["venue"])
             conference_papers.setdefault(key, []).append(paper)
     news_items = []
     for (when, venue), papers in sorted(conference_papers.items(), key=lambda item: item[0][0], reverse=True):
@@ -182,7 +186,7 @@ def main():
     html = re.sub(r"@@([A-Z0-9_]+)@@", lambda m: str(fields[m[1]]), template)
     assert not re.search(r"@@[A-Z0-9_]+@@", html), "Unresolved template variable"
     (ROOT / "index.html").write_text(html, encoding="utf-8")
-    bibliography = "\n\n".join(bibtex(p) for p in publications) + "\n"
+    bibliography = "\n\n".join(bibtex(p) for p in publications if p.get("authors")) + "\n"
     (ROOT / "publications.bib").write_text(bibliography, encoding="utf-8")
     (ROOT / ".nojekyll").touch()
     dist = ROOT / "dist"

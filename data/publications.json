@@ -1,5 +1,16 @@
 [
   {
+    "id": "port2027",
+    "title": "PORT: Plug-In Capability Transfer Across Model Families",
+    "short_title": "PORT",
+    "year": 2027,
+    "venue": "AAAI Conference on Artificial Intelligence",
+    "venue_short": "AAAI 2027",
+    "kind": "conference",
+    "status": "accepted",
+    "notification_year": 2026
+  },
+  {
     "id": "rkrg2026",
     "title": "RKRG: Retrieval-Free Medical Report Generation via Graph-Conditioned Knowledge Distillation",
     "short_title": "RKRG",
