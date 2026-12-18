@@ -58,7 +58,10 @@
     "short_title": "X-MoD",
     "venue_short": "ICLR 2027",
     "status": "accepted",
-    "notification_month": "2026-12"
+    "notification_month": "2026-12",
+    "corresponding_authors": [
+      "Jianyong Wang"
+    ]
   },
   {
     "id": "port2027",
@@ -69,7 +72,41 @@
     "venue_short": "AAAI 2027",
     "kind": "conference",
     "status": "accepted",
-    "notification_month": "2026-12"
+    "notification_month": "2026-12",
+    "authors": [
+      "Wei Zhai",
+      "Xiang Liu",
+      "Ziwei Li",
+      "Yilong Fan",
+      "Rui Qian",
+      "Qiang Huang",
+      "Lemao Liu"
+    ],
+    "equal_contribution_authors": [
+      "Wei Zhai",
+      "Xiang Liu"
+    ],
+    "corresponding_authors": [
+      "Lemao Liu"
+    ],
+    "image": {
+      "path": "assets/papers/port2027.png",
+      "width": 1386,
+      "height": 558,
+      "kind": "original",
+      "alt": {
+        "en": "Figure 1. Target-side wall-clock time for PORT, RAG, LoRA and DAPT across GPT-2 and Qwen2.5 model sizes.",
+        "zh": "图 1. PORT、RAG、LoRA 和 DAPT 在不同规模 GPT-2 和 Qwen2.5 模型上的目标端耗时。"
+      },
+      "caption": {
+        "en": "Figure 1. Target-side wall-clock time for PORT, RAG, LoRA and DAPT across GPT-2 and Qwen2.5 model sizes.",
+        "zh": "图 1. PORT、RAG、LoRA 和 DAPT 在不同规模 GPT-2 和 Qwen2.5 模型上的目标端耗时。"
+      }
+    },
+    "summary": {
+      "en": "PORT packages a learned capability as a plug-in that works across model families without retraining the target model or building a connector for each pair. Two biomedical plug-ins reduced perplexity across all 12 target models.",
+      "zh": "PORT 将模型学到的能力封装为可跨模型家族复用的插件，无需重新训练目标模型或为每对模型单独设计连接器。两个生物医学插件分别在全部 12 个目标模型上降低了困惑度。"
+    }
   },
   {
     "id": "rkrg2026",
@@ -111,7 +148,10 @@
       }
     },
     "notification_month": "2026-07",
-    "date": "2026-07"
+    "date": "2026-07",
+    "corresponding_authors": [
+      "Jian Yu"
+    ]
   },
   {
     "id": "s3net2026",
@@ -153,7 +193,10 @@
       }
     },
     "notification_month": "2026-07",
-    "date": "2026-07"
+    "date": "2026-07",
+    "corresponding_authors": [
+      "Jie Gao"
+    ]
   },
   {
     "id": "mtg2026",
@@ -195,7 +238,10 @@
       }
     },
     "notification_month": "2026-07",
-    "date": "2026-07"
+    "date": "2026-07",
+    "corresponding_authors": [
+      "Jie Gao"
+    ]
   },
   {
     "id": "reaccess2026",
@@ -243,7 +289,11 @@
     "summary": {
       "en": "Builds a compact visual memory in a single image pass and retrieves question-relevant evidence during inference to support fine-grained visual reasoning.",
       "zh": "通过一次图像编码构建紧凑视觉记忆，并在推理时检索与问题相关的证据，支持细粒度视觉推理。"
-    }
+    },
+    "corresponding_authors": [
+      "Xiaobin Hu",
+      "Dongman Lee"
+    ]
   },
   {
     "id": "erchord2026",
@@ -294,7 +344,15 @@
     "summary": {
       "en": "Redistributes a fixed editing-energy budget toward spatially reliable regions, improving source preservation in one-step image editing.",
       "zh": "在总编辑能量固定的条件下，将编辑强度重新分配到可靠区域，从而在单步图像编辑中更好地保留原图。"
-    }
+    },
+    "corresponding_authors": [
+      "Xiaobin Hu"
+    ],
+    "equal_contribution_authors": [
+      "Peize Li",
+      "Hanzhen Zhao",
+      "Xingguo Xu"
+    ]
   },
   {
     "id": "coupling2026",
@@ -347,7 +405,10 @@
     "summary": {
       "en": "Shows how explicit reasoning can crowd out final answers when both share a fixed token budget, and evaluates a strategy that budgets them separately.",
       "zh": "揭示显式推理与最终答案共享固定 token 预算时，推理过程可能挤占答案空间，并评估了分别分配预算的策略。"
-    }
+    },
+    "corresponding_authors": [
+      "Wenhua Nie"
+    ]
   },
   {
     "id": "gradient2026",
@@ -399,7 +460,10 @@
     "summary": {
       "en": "Explains why GRPO loses its learning signal when all responses in a group receive the same binary reward, and evaluates a fixed-reference sign advantage to address this failure.",
       "zh": "解释 GRPO 在组内响应获得相同二值奖励时为何失去学习信号，并评估了用固定参照的符号优势函数缓解这一问题的方法。"
-    }
+    },
+    "corresponding_authors": [
+      "Wenhua Nie"
+    ]
   },
   {
     "id": "maxscore2025",
@@ -454,7 +518,11 @@
       "zh": "将 token 到专家的分配建模为最小费用最大流问题，并结合 SoftTopk 改善专家容量约束下的路由。"
     },
     "short_title": "MaxScore",
-    "notification_month": "2025-05"
+    "notification_month": "2025-05",
+    "corresponding_authors": [
+      "Zhou Xun",
+      "Jianyong Wang"
+    ]
   },
   {
     "id": "ucfe2025",
@@ -506,7 +574,10 @@
       "zh": "在无需目标域标注的条件下，动态识别不稳定类别并增强其特征，以改善跨域语义分割。"
     },
     "short_title": "UCFE",
-    "notification_month": "2025-07"
+    "notification_month": "2025-07",
+    "corresponding_authors": [
+      "Mei Yu"
+    ]
   },
   {
     "id": "ultrasound2025",
@@ -560,7 +631,14 @@
       "en": "Registers atlas and target ultrasound images in a learned semantic feature space and fuses the aligned labels to segment thyroid nodules.",
       "zh": "在学习到的潜在语义特征空间中配准图谱与目标超声图像，并融合对齐后的标签，实现甲状腺结节分割。"
     },
-    "date": "2025-10"
+    "date": "2025-10",
+    "corresponding_authors": [
+      "Zhiqiang Liu"
+    ],
+    "equal_contribution_authors": [
+      "Xuewei Li",
+      "Yaqiao Zhu"
+    ]
   },
   {
     "id": "mambadfan2025",
@@ -610,7 +688,10 @@
     "summary": {
       "en": "Uses Mamba to model low-frequency structure and high-frequency details, then adaptively fuses RGB with depth or thermal cues for salient object detection.",
       "zh": "利用 Mamba 建模低频结构与高频细节，并自适应融合 RGB 与深度或热红外信息，用于显著性目标检测。"
-    }
+    },
+    "corresponding_authors": [
+      "Jie Gao"
+    ]
   },
   {
     "id": "pixel2024",
@@ -665,7 +746,10 @@
     },
     "short_title": "PtReCl",
     "notification_month": "2024-07",
-    "date": "2024-10-16"
+    "date": "2024-10-16",
+    "corresponding_authors": [
+      "Jie Gao"
+    ]
   },
   {
     "id": "bdcl2024",
@@ -719,6 +803,9 @@
       "zh": "结合动态温度学习与困难样本原型，从类别不平衡的医学图像中学习更均衡、更具判别力的特征表征。"
     },
     "short_title": "BDCL",
-    "notification_month": "2023-12"
+    "notification_month": "2023-12",
+    "corresponding_authors": [
+      "Mei Yu"
+    ]
   }
 ]

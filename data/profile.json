@@ -23,22 +23,22 @@
   },
   "research": [
     {
-      "en": "Efficient large models",
-      "zh": "高效大模型",
-      "descriptionEn": "Mixture-of-experts, sparse-depth routing, and scaling laws.",
-      "descriptionZh": "混合专家、稀疏深度路由与缩放定律。"
+      "zh": "高效大模型与推理",
+      "en": "Efficient language models and reasoning",
+      "descriptionZh": "混合专家、稀疏路由、推理预算分配与跨模型能力迁移。",
+      "descriptionEn": "Mixture of experts, sparse routing, reasoning budgets, and capability transfer across models."
     },
     {
-      "en": "Reasoning & learning",
-      "zh": "推理与学习",
-      "descriptionEn": "Reasoning budgets and reinforcement learning with verifiable rewards.",
-      "descriptionZh": "推理预算分配与可验证奖励强化学习。"
+      "zh": "计算机视觉与多模态学习",
+      "en": "Computer vision and multimodal learning",
+      "descriptionZh": "弱监督分割、多模态视觉理解、图像编辑与医学影像分析。",
+      "descriptionEn": "Weakly supervised segmentation, multimodal understanding, image editing, and medical image analysis."
     },
     {
-      "en": "Computer vision",
-      "zh": "计算机视觉",
-      "descriptionEn": "Semantic segmentation, medical imaging, and multimodal salient object detection.",
-      "descriptionZh": "语义分割、医学图像分析与多模态显著性目标检测。"
+      "zh": "时间序列预测与信息检索",
+      "en": "Time series forecasting and information retrieval",
+      "descriptionZh": "多变量时间序列预测与混合检索。",
+      "descriptionEn": "Multivariate time series forecasting and hybrid search."
     }
   ],
   "education": [
@@ -100,8 +100,8 @@
   "educationSource": "Provided by the profile owner on 2026-11-19.",
   "aboutDetails": [
     {
-      "en": "I study conditional computation and reasoning in large models, with a focus on efficient training and inference. I also work on multimodal visual understanding and image analysis.",
-      "zh": "我研究大模型的条件计算与推理，关注如何按需分配计算资源，提高训练和推理效率。我也研究多模态视觉理解与图像分析。"
+      "zh": "我主要研究大模型的条件计算与推理，关注如何按需分配计算资源，以及如何在不同模型间迁移能力。我也研究多模态视觉理解、医学图像分析、时间序列预测与信息检索。",
+      "en": "I study conditional computation and reasoning in large language models, focusing on how to allocate computation adaptively and transfer capabilities across models. I also work on multimodal vision, medical image analysis, time series forecasting, and information retrieval."
     },
     {
       "en": "I review for ICASSP, CVPR, and ICLR.",

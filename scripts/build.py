@@ -34,7 +34,8 @@ def bibtex(p):
         fields.append(("howpublished", p["venue"]))
     if p.get("doi"):
         fields.append(("doi", p["doi"]))
-    fields.append(("url", p["url"]))
+    if p.get("url"):
+        fields.append(("url", p["url"]))
     return f'@{entry_type}{{{p["id"]},\n' + ",\n".join(f"  {key} = {{{value}}}" for key, value in fields) + "\n}"
 
 
@@ -62,38 +63,67 @@ def listing_date(p):
 
 
 def paper_html(p, name, homepages):
+    equal = set(p.get("equal_contribution_authors", []))
+    corresponding = set(p.get("corresponding_authors", []))
+    labels = []
+    for author in p.get("authors", []):
+        label = e(author)
+        if author in homepages:
+            label = f'<a href="{e(homepages[author])}">{label}</a>'
+        if author == name:
+            label = f"<strong>{label}</strong>"
+        if author in equal:
+            label += "<sup>*</sup>"
+        if author in corresponding:
+            label += "<sup>†</sup>"
+        labels.append(label)
+    authors = ", ".join(labels)
+    if p["kind"] == "submission":
+        status = bilingual("Submitted", "已投稿")
+        if p["status"] == "planned":
+            status = bilingual("Planned submission", "拟投稿")
+        issue = p.get("special_issue")
+        if issue:
+            status += " · " + bilingual(f"Special issue: {issue}", f"《{issue}》专刊")
+        author_line = f'<p class="authors">{authors}</p>' if authors else ""
+        return f"""<article class="publication" id="{e(p['id'])}" data-year="{p['year']}">
+          <div class="publication-row">
+            {figure_html(p)}
+            <div class="publication-copy">
+              <h3>{e(p['title'])}</h3>
+              {author_line}
+              <p class="pub-meta"><span class="venue-label">{e(p['venue'])}</span> · {status}</p>
+              <p class="pub-summary">{bilingual(**p['summary'])}</p>
+            </div>
+          </div>
+        </article>"""
     if p.get("status") == "accepted" and not p.get("authors"):
         status = bilingual("Accepted", "已录用")
         if p.get("notification_month"):
             year, month = p["notification_month"].split("-")
             status = bilingual(f"Accepted {month}/{year}", f"{year} 年 {int(month)} 月录用")
         return f'<article class="publication" id="{e(p["id"])}" data-year="{listing_date(p)[:4]}"><h3>{e(p["title"])}</h3><p class="pub-meta">{e(p["venue_short"])} · {status}</p></article>'
-    marker = set(p.get("equal_contribution_authors", []))
-    labels = []
-    for author in p["authors"]:
-        label = e(author)
-        if author in homepages:
-            label = f'<a href="{e(homepages[author])}">{label}</a>'
-        if author == name:
-            label = f"<strong>{label}</strong>"
-        if author in marker:
-            label += "<sup>*</sup>"
-        labels.append(label)
-    authors = ", ".join(labels)
     kind = {"conference": ("Conference paper", "会议论文"), "journal": ("Journal article", "期刊论文"), "preprint": ("Preprint", "预印本")}[p["kind"]]
     if p.get("status") == "accepted":
         kind = ("Accepted", "已录用")
+        if p.get("notification_month") and not p.get("url"):
+            year, month = p["notification_month"].split("-")
+            kind = (f"Accepted {month}/{year}", f"{year} 年 {int(month)} 月录用")
     venue = p.get("venue_short", p["venue"])
     if p.get("arxiv") and p["kind"] == "preprint":
         venue = "arXiv:" + p["arxiv"]
     if p["venue"] == "SSRN preprint":
         venue = "SSRN"
-    links = [f'<a href="{e(p["url"])}" target="_blank" rel="noopener noreferrer">{bilingual("Paper", "论文")}</a>']
+    title = e(p["title"])
+    links = []
+    if p.get("url"):
+        attrs = f'href="{e(p["url"])}" target="_blank" rel="noopener noreferrer"'
+        title = f'<a {attrs}>{title}</a>'
+        links.append(f'<a {attrs}>{bilingual("Paper", "论文")}</a>')
     for key, label in (("pdf", "PDF"), ("code", bilingual("Code", "代码")), ("project", bilingual("Project page", "项目主页"))):
         if p.get(key):
             links.append(f'<a href="{e(p[key])}" target="_blank" rel="noopener noreferrer">{label}</a>')
     links.append(f'<button class="bib-button" type="button" aria-expanded="false" aria-controls="bib-{e(p["id"])}" data-enhanced hidden>BibTeX</button>')
-    note = '<p class="equal-note">' + bilingual("* Equal contribution", "* 共同第一作者") + '</p>' if marker else ""
     summary = p.get("summary")
     summary_html = f'<p class="pub-summary">{bilingual(**summary)}</p>' if summary else ""
     citation = e(bibtex(p))
@@ -101,8 +131,8 @@ def paper_html(p, name, homepages):
       <div class="publication-row">
       {figure_html(p)}
       <div class="publication-copy">
-      <h3><a href="{e(p['url'])}" target="_blank" rel="noopener noreferrer">{e(p['title'])}</a></h3>
-      <p class="authors">{authors}</p>{note}
+      <h3>{title}</h3>
+      <p class="authors">{authors}</p>
       <p class="pub-meta"><span class="venue-label">{e(venue)}{"" if str(p["year"]) in venue else ", " + str(p["year"])}</span><span class="meta-separator" aria-hidden="true">·</span>{bilingual(*kind)}</p>
       <div class="pub-links">{'<span class="pub-link-separator" aria-hidden="true">/</span>'.join(links)}</div>
       {summary_html}
@@ -121,7 +151,7 @@ def main():
     assert publications and len({p["id"] for p in publications}) == len(publications), "Duplicate or missing publication IDs"
     for p in publications:
         assert re.fullmatch(r"[a-z0-9-]+", p["id"]), "Unsafe publication ID"
-        if p.get("authors") or p.get("status") != "accepted":
+        if p.get("authors") or p.get("status") not in ("accepted", "submitted", "planned"):
             assert profile["name"] in p["authors"], "Profile author absent from publication"
         for key in ("url", "pdf", "code", "project"):
             assert not p.get(key) or p[key].startswith("https://"), "Use verified HTTPS links"
@@ -157,7 +187,7 @@ def main():
         + '</p></li>' for item in profile.get("education", [])
     )
     checked = date.fromisoformat(profile["updated"])
-    counts = Counter(p["kind"] for p in publications)
+    counts = Counter(p["status"] if p["kind"] == "submission" else p["kind"] for p in publications)
     conference_papers = {}
     for paper in publications:
         if paper["kind"] == "conference":
@@ -178,11 +208,26 @@ def main():
             f'<span data-lang="en">{count} {subject} accepted to <strong>{e(venue)}</strong> ({titles}).</span>'
             f'<span data-lang="zh"><strong>{e(venue)}</strong> 录用 {count} 篇论文（{titles}）。</span></div></li>'
         )
-    intro_en = f'{counts["journal"]} journal article · {counts["conference"]} conference papers · {counts["preprint"]} preprints'
-    intro_zh = f'{counts["journal"]} 篇期刊论文 · {counts["conference"]} 篇会议论文 · {counts["preprint"]} 篇预印本'
+    categories = [
+        ("journal", "journal article", "期刊论文"),
+        ("conference", "conference paper", "会议论文（含已录用）"),
+        ("preprint", "preprint", "预印本"),
+        ("submitted", "submitted", "已投稿"),
+        ("planned", "planned submission", "拟投稿"),
+    ]
+    totals_en = [f"{len(publications)} total"]
+    totals_zh = [f"共 {len(publications)} 篇"]
+    for key, en, zh in categories:
+        count = counts[key]
+        if count:
+            suffix = "s" if count > 1 and key != "submitted" else ""
+            totals_en.append(f"{count} {en}{suffix}")
+            totals_zh.append(f"{count} 篇{zh}")
+    intro_en = " · ".join(totals_en)
+    intro_zh = " · ".join(totals_zh)
     schema = {"@context": "https://schema.org", "@type": "Person", "name": profile["name"], "url": profile["siteUrl"], "affiliation": {"@type": "CollegeOrUniversity", "name": profile["affiliation"]["en"]}, "sameAs": [profile["scholar"], profile["github"]], "knowsAbout": [r["en"] for r in profile["research"]]}
     fields = {
-        "NAME": e(profile["name"]), "DESCRIPTION": e(profile["name"] + " at " + profile["affiliation"]["en"] + ". Research in deep learning, computer vision and large language models. Publications and research interests."),
+        "NAME": e(profile["name"]), "DESCRIPTION": e(profile["name"] + " at " + profile["affiliation"]["en"] + ". " + profile["aboutDetails"][0]["en"]),
         "EMAIL": e(profile["email"]),
         "AFFILIATION": bilingual(**profile["affiliation"]), "LOCATION": bilingual(**profile["location"]),
         "SCHOLAR": e(profile["scholar"]), "GITHUB": e(profile["github"]), "SITE_URL": e(profile["siteUrl"]),
@@ -197,7 +242,7 @@ def main():
     html = re.sub(r"@@([A-Z0-9_]+)@@", lambda m: str(fields[m[1]]), template)
     assert not re.search(r"@@[A-Z0-9_]+@@", html), "Unresolved template variable"
     (ROOT / "index.html").write_text(html, encoding="utf-8")
-    bibliography = "\n\n".join(bibtex(p) for p in publications if p.get("authors")) + "\n"
+    bibliography = "\n\n".join(bibtex(p) for p in publications if p.get("authors") and p["kind"] != "submission") + "\n"
     (ROOT / "publications.bib").write_text(bibliography, encoding="utf-8")
     (ROOT / ".nojekyll").touch()
     dist = ROOT / "dist"
