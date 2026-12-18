@@ -55,10 +55,19 @@ def figure_html(p):
     </figure>'''
 
 
+def listing_date(p):
+    if p.get("status") == "accepted" and p.get("notification_month"):
+        return p["notification_month"]
+    return p.get("date") or str(p["year"])
+
+
 def paper_html(p, name, homepages):
     if p.get("status") == "accepted" and not p.get("authors"):
         status = bilingual("Accepted", "已录用")
-        return f'<article class="publication" id="{e(p["id"])}" data-year="{p["year"]}"><h3>{e(p["title"])}</h3><p class="pub-meta">{e(p["venue_short"])} · {status}</p></article>'
+        if p.get("notification_month"):
+            year, month = p["notification_month"].split("-")
+            status = bilingual(f"Accepted {month}/{year}", f"{year} 年 {int(month)} 月录用")
+        return f'<article class="publication" id="{e(p["id"])}" data-year="{listing_date(p)[:4]}"><h3>{e(p["title"])}</h3><p class="pub-meta">{e(p["venue_short"])} · {status}</p></article>'
     marker = set(p.get("equal_contribution_authors", []))
     labels = []
     for author in p["authors"]:
@@ -72,6 +81,8 @@ def paper_html(p, name, homepages):
         labels.append(label)
     authors = ", ".join(labels)
     kind = {"conference": ("Conference paper", "会议论文"), "journal": ("Journal article", "期刊论文"), "preprint": ("Preprint", "预印本")}[p["kind"]]
+    if p.get("status") == "accepted":
+        kind = ("Accepted", "已录用")
     venue = p.get("venue_short", p["venue"])
     if p.get("arxiv") and p["kind"] == "preprint":
         venue = "arXiv:" + p["arxiv"]
@@ -86,7 +97,7 @@ def paper_html(p, name, homepages):
     summary = p.get("summary")
     summary_html = f'<p class="pub-summary">{bilingual(**summary)}</p>' if summary else ""
     citation = e(bibtex(p))
-    return f'''<article class="publication" id="{e(p['id'])}" data-year="{p['year']}">
+    return f'''<article class="publication" id="{e(p['id'])}" data-year="{listing_date(p)[:4]}">
       <div class="publication-row">
       {figure_html(p)}
       <div class="publication-copy">
@@ -115,12 +126,12 @@ def main():
         for key in ("url", "pdf", "code", "project"):
             assert not p.get(key) or p[key].startswith("https://"), "Use verified HTTPS links"
     # Stable sorting preserves source order for identical dates.
-    publications.sort(key=lambda p: (p["year"], p.get("date") or ""), reverse=True)
-    years = sorted({p["year"] for p in publications}, reverse=True)
+    publications.sort(key=listing_date, reverse=True)
+    years = sorted({listing_date(p)[:4] for p in publications}, reverse=True)
     homepages = json.loads((ROOT / "data/author-homepages.json").read_text())
     blocks = []
     for year in years:
-        papers = "\n".join(paper_html(p, profile["name"], homepages) for p in publications if p["year"] == year)
+        papers = "\n".join(paper_html(p, profile["name"], homepages) for p in publications if listing_date(p)[:4] == year)
         blocks.append(f'<div class="publication-year" aria-labelledby="year-{year}"><h3 class="year-heading" id="year-{year}">{year}</h3>{papers}</div>')
     research = "".join('<li><strong>' + bilingual(r["en"], r["zh"]) + '</strong><p>' + bilingual(r["descriptionEn"], r["descriptionZh"]) + '</p></li>' for r in profile["research"])
     about = profile["about"]
@@ -128,8 +139,8 @@ def main():
     if advisor:
         url = e(advisor["url"])
         first_paragraph = (
-            f'<span data-lang="en">{e(about["en"])}, advised by <a href="{url}">{e(advisor["en"])}</a>.</span>'
-            f'<span data-lang="zh">{e(about["zh"])}，导师是<a href="{url}">{e(advisor["zh"])}</a>。</span>'
+            f'<span data-lang="en">{e(about["en"])}. I work in the <a href="https://itlab.tju.edu.cn/">Intelligent Information Processing Laboratory</a> under the supervision of <a href="{url}">{e(advisor["en"])}</a> and <a href="https://itlab.tju.edu.cn/person/yumei/index.html">Prof. Mei Yu</a>.</span>'
+            f'<span data-lang="zh">{e(about["zh"])}，在<a href="https://itlab.tju.edu.cn/">智能信息处理实验室</a>师从<a href="{url}">{e(advisor["zh"])}</a>和<a href="https://itlab.tju.edu.cn/person/yumei/index.html">喻梅教授</a>。</span>'
         )
     else:
         first_paragraph = bilingual(about["en"] + ".", about["zh"] + "。")

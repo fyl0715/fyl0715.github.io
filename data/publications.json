@@ -1,5 +1,66 @@
 [
   {
+    "id": "xmod2026",
+    "title": "X-MoD: Practical Scaling Laws for Sparse-Depth Routing Beyond Mixture-of-Depths",
+    "authors": [
+      "Bowen Dong",
+      "Yilong Fan",
+      "Tengyu Pan",
+      "Yike Zhang",
+      "Zhenyu Li",
+      "Zijian Zhang",
+      "Xuewei Li",
+      "Mei Yu",
+      "Jianyong Wang"
+    ],
+    "year": 2027,
+    "date": "2026-09-28",
+    "venue": "International Conference on Learning Representations",
+    "kind": "conference",
+    "url": "https://arxiv.org/abs/2609.34212",
+    "pdf": "https://arxiv.org/pdf/2609.34212",
+    "arxiv": "2609.34212",
+    "code": null,
+    "equal_contribution_authors": [
+      "Bowen Dong",
+      "Yilong Fan"
+    ],
+    "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=1bKyJZQAAAAJ&citation_for_view=1bKyJZQAAAAJ:Y0pCki6q_DkC",
+    "keywords": [
+      "mixture of depths",
+      "MoD",
+      "scaling laws",
+      "稀疏深度",
+      "缩放定律",
+      "大模型"
+    ],
+    "image": {
+      "path": "assets/papers/xmod2026.webp",
+      "kind": "original",
+      "source": "https://arxiv.org/pdf/2609.34212",
+      "figure": "Figure 1",
+      "alt": {
+        "en": "MoD and X-MoD diagrams comparing layer organization and token routing within a layer.",
+        "zh": "MoD 与 X-MoD 的层间结构及层内 token 路由机制对比图。"
+      },
+      "caption": {
+        "en": "MoD and X-MoD architecture and routing mechanisms.",
+        "zh": "MoD 与 X-MoD 的结构和路由机制。"
+      },
+      "width": 1400,
+      "height": 532,
+      "thumbnail": "assets/papers/xmod2026-thumb.webp"
+    },
+    "summary": {
+      "en": "Introduces a sparse-depth architecture that decouples token sparsity from the spacing of dense layers, and derives scaling laws for choosing routing configurations under a compute budget.",
+      "zh": "提出将 token 稀疏率与稠密层间隔解耦的稀疏深度架构，并建立缩放定律，指导给定算力预算下的路由配置选择。"
+    },
+    "short_title": "X-MoD",
+    "venue_short": "ICLR 2027",
+    "status": "accepted",
+    "notification_month": "2026-12"
+  },
+  {
     "id": "port2027",
     "title": "PORT: Plug-In Capability Transfer Across Model Families",
     "short_title": "PORT",
@@ -233,64 +294,6 @@
     "summary": {
       "en": "Redistributes a fixed editing-energy budget toward spatially reliable regions, improving source preservation in one-step image editing.",
       "zh": "在总编辑能量固定的条件下，将编辑强度重新分配到可靠区域，从而在单步图像编辑中更好地保留原图。"
-    }
-  },
-  {
-    "id": "xmod2026",
-    "title": "X-MoD: Practical Scaling Laws for Sparse-Depth Routing Beyond Mixture-of-Depths",
-    "authors": [
-      "Bowen Dong",
-      "Yilong Fan",
-      "Tengyu Pan",
-      "Yike Zhang",
-      "Zhenyu Li",
-      "Zijian Zhang",
-      "Xuewei Li",
-      "Mei Yu",
-      "Jianyong Wang"
-    ],
-    "year": 2026,
-    "date": "2026-09-28",
-    "venue": "arXiv preprint",
-    "kind": "preprint",
-    "doi": "10.48550/arXiv.2609.34212",
-    "url": "https://arxiv.org/abs/2609.34212",
-    "pdf": "https://arxiv.org/pdf/2609.34212",
-    "arxiv": "2609.34212",
-    "code": null,
-    "equal_contribution_authors": [
-      "Bowen Dong",
-      "Yilong Fan"
-    ],
-    "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=1bKyJZQAAAAJ&citation_for_view=1bKyJZQAAAAJ:Y0pCki6q_DkC",
-    "keywords": [
-      "mixture of depths",
-      "MoD",
-      "scaling laws",
-      "稀疏深度",
-      "缩放定律",
-      "大模型"
-    ],
-    "image": {
-      "path": "assets/papers/xmod2026.webp",
-      "kind": "original",
-      "source": "https://arxiv.org/pdf/2609.34212",
-      "figure": "Figure 1",
-      "alt": {
-        "en": "MoD and X-MoD diagrams comparing layer organization and token routing within a layer.",
-        "zh": "MoD 与 X-MoD 的层间结构及层内 token 路由机制对比图。"
-      },
-      "caption": {
-        "en": "MoD and X-MoD architecture and routing mechanisms.",
-        "zh": "MoD 与 X-MoD 的结构和路由机制。"
-      },
-      "width": 1400,
-      "height": 532,
-      "thumbnail": "assets/papers/xmod2026-thumb.webp"
-    },
-    "summary": {
-      "en": "Introduces a sparse-depth architecture that decouples token sparsity from the spacing of dense layers, and derives scaling laws for choosing routing configurations under a compute budget.",
-      "zh": "提出将 token 稀疏率与稠密层间隔解耦的稀疏深度架构，并建立缩放定律，指导给定算力预算下的路由配置选择。"
     }
   },
   {
